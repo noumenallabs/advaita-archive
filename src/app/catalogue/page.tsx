@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CatalogueIndex } from "@/components/catalogue/CatalogueIndex";
 import { DividerDiamond } from "@/components/DividerDiamond";
 import { Reveal } from "@/components/Reveal";
-import { fetchCatalog } from "@/lib/api";
+import { getCatalog } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CataloguePage() {
-  const entries = await fetchCatalog();
+  const entries = await getCatalog();
 
   return (
     <div className="mx-auto w-full max-w-screen-2xl px-margin-mobile py-16 md:px-margin-page md:py-section-gap">

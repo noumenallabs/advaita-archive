@@ -9,7 +9,6 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { label: "Catalogue", href: "/catalogue" },
-  { label: "Research", href: "/research" },
   { label: "Guidelines", href: "/guidelines" },
 ];
 
@@ -49,7 +48,7 @@ export function TopNav() {
               </span>
             </span>
             <span className="font-display text-[22px] tracking-tight text-maroon md:text-2xl">
-              Advaita Library
+              Advaita Archive
             </span>
           </Link>
 

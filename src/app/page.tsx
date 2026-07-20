@@ -3,12 +3,12 @@ import { ColophonStrip } from "@/components/home/ColophonStrip";
 import { GuidedPath } from "@/components/home/GuidedPath";
 import { HeroFolio } from "@/components/home/HeroFolio";
 import { DividerDiamond } from "@/components/DividerDiamond";
-import { fetchCatalog, fetchGuidedPath } from "@/lib/api";
+import { getCatalog, getGuidedPath } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [catalog, guided] = await Promise.all([fetchCatalog(), fetchGuidedPath()]);
+  const [catalog, guided] = await Promise.all([getCatalog(), getGuidedPath()]);
 
   return (
     <>

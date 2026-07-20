@@ -27,7 +27,7 @@ export function Footer() {
               </span>
             </span>
             <span className="font-display text-[22px] tracking-tight text-maroon">
-              Advaita Library
+              Advaita Archive
             </span>
           </div>
           <p className="font-grotesk text-[12px] leading-relaxed tracking-wide text-ink-faint">

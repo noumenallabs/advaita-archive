@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ComingSoonFolio } from "@/components/reading/ComingSoonFolio";
 import { Reader } from "@/components/reading/Reader";
-import { fetchEntry, fetchText } from "@/lib/api";
+import { getEntry, getTextContent } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +10,7 @@ type RouteParams = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
   const { slug } = await params;
-  const entry = await fetchEntry(slug);
+  const entry = await getEntry(slug);
   if (!entry) return {};
   return {
     title: entry.title,
@@ -20,17 +20,17 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
 
 export default async function ReadPage({ params }: RouteParams) {
   const { slug } = await params;
-  const entry = await fetchEntry(slug);
+  const entry = await getEntry(slug);
   if (!entry) notFound();
 
   if (!entry.available) {
     return <ComingSoonFolio entry={entry} />;
   }
 
-  const data = await fetchText(slug);
-  if (!data || data.blocks.length === 0) {
+  const content = await getTextContent(slug);
+  if (!content || content.blocks.length === 0) {
     return <ComingSoonFolio entry={entry} />;
   }
 
-  return <Reader entry={entry} blocks={data.blocks} />;
+  return <Reader entry={entry} blocks={content.blocks} />;
 }
