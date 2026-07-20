@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ————————————————————————————————————————
+   Advaita Archive · Design Tokens
+   Light: "Parchment Folio" · Dark: "Midnight Temple"
+———————————————————————————————————————— */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f9f4e8;
+  --canvas-deep: #f2ede2;
+  --canvas-soft: #f8f3e7;
+  --canvas-hi: #ede8dc;
+  --ink: #1d1c15;
+  --ink-soft: #564240;
+  --ink-faint: #89726f;
+  --maroon: #631010;
+  --maroon-deep: #420003;
+  --gold: #d4a017;
+  --gold-line: rgba(212, 160, 23, 0.3);
+  --card: #f8f3e7;
+  --glow: rgba(212, 160, 23, 0.09);
+  --shadow-ink: rgba(29, 28, 21, 0.08);
+}
+
+.dark {
+  --canvas: #151110;
+  --canvas-deep: #1b1613;
+  --canvas-soft: #201a16;
+  --canvas-hi: #28211b;
+  --ink: #f0e8da;
+  --ink-soft: #b6a799;
+  --ink-faint: #8b7c6e;
+  --maroon: #e0938a;
+  --maroon-deep: #ffb3ac;
+  --gold: #e6b93f;
+  --gold-line: rgba(230, 185, 63, 0.26);
+  --card: #1e1813;
+  --glow: rgba(230, 185, 63, 0.07);
+  --shadow-ink: rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-canvas-hi: var(--canvas-hi);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
+  --color-gold-line: var(--gold-line);
+  --color-card: var(--card);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-display: var(--font-garamond), "Georgia", serif;
+  --font-body: var(--font-garamond), "Georgia", serif;
+  --font-grotesk: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-devanagari: var(--font-tiro), var(--font-garamond), serif;
+
+  --spacing-text-width: 720px;
+  --spacing-margin-mobile: 24px;
+  --spacing-margin-page: 64px;
+  --spacing-gutter: 32px;
+  --spacing-section-gap: 80px;
+
+  --text-display: 3.75rem;
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --text-display-sm: 2.25rem;
+  --text-display-sm--line-height: 1.12;
+  --text-display-sm--letter-spacing: -0.015em;
+  --text-display-sm--font-weight: 600;
+
+  --text-headline: 1.75rem;
+  --text-headline--line-height: 1.3;
+  --text-headline--font-weight: 500;
+
+  --text-headline-sm: 1.375rem;
+  --text-headline-sm--line-height: 1.35;
+  --text-headline-sm--font-weight: 500;
+
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 1.125rem;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-breathe: breathe 18s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.055);
+    }
   }
 }
 
+/* ————— Base ————— */
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Palm-leaf folio texture */
+.folio-texture {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 44px,
+    rgba(212, 160, 23, 0.035) 44px,
+    rgba(212, 160, 23, 0.035) 45px
+  );
+}
+
+/* Ambient temple light — layered radial glows */
+.ambient-light {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 700px at 88% -8%, var(--glow), transparent 62%),
+    radial-gradient(900px 640px at -8% 108%, rgba(99, 16, 16, 0.055), transparent 60%);
+}
+
+.dark .ambient-light {
+  background:
+    radial-gradient(1100px 700px at 88% -8%, var(--glow), transparent 62%),
+    radial-gradient(900px 640px at -8% 108%, rgba(224, 147, 138, 0.05), transparent 60%);
+}
+
+::selection {
+  background: var(--gold);
+  color: #1a1a1a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Material Symbols (loaded via <link>) */
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+  -webkit-font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outlined Devanagari watermark text */
+.dev-watermark {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

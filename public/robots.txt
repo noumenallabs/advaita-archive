@@ -1,0 +1,21 @@
+# Advaita Archive — robots.txt
+# The scholarly content is open for readers, but the API is not a crawling target.
+
+User-agent: *
+Allow: /
+Allow: /catalogue
+Allow: /read/
+Disallow: /api/
+
+# Block known scraping tools
+User-agent: GPTBot
+Disallow: /api/
+
+User-agent: CCBot
+Disallow: /api/
+
+User-agent: Python-urllib
+Disallow: /
+
+User-agent: curl
+Disallow: /

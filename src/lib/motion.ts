@@ -1,0 +1,2 @@
+/** Shared motion easing — a soft temple-bell deceleration */
+export const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
